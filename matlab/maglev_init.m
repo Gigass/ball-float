@@ -27,5 +27,12 @@ maglev.pid.Kd = 0.6;
 maglev.i_eq = sqrt(maglev.m * maglev.g * maglev.y_ref^2 / maglev.Kf);
 maglev.damp = 0.03;   % 线性阻尼系数 (N·s/m)
 
+% 扰动配置（参考阶跃 + 外力脉冲，可选）
+maglev.dist.enable = 0;
+maglev.dist.time = 2;          % s
+maglev.dist.ref_step = 0.002;  % m
+maglev.dist.force = 1.0;       % N 额外向下力
+maglev.dist.duration = 0.2;    % s
+
 assignin('base','maglev',maglev);
 end

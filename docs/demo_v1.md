@@ -5,7 +5,7 @@
 - `matlab/maglev_build_model.m`：根据参数生成最小的 Simulink 模型 `maglev_simple.slx`。
 - `matlab/maglev_run.m`：调用 `maglev_build_model` 并启动仿真，输出位置曲线。
 
-不再提供扰动、脚本扫参等复杂功能，目的是快速验证“传感器→PID→磁力→悬浮”主链。
+- 默认情况下不启用扰动；若需要验证鲁棒性，可配合 `maglev_run_disturbance.m` 运行对比示例。
 
 ## 2. 快速上手
 ```matlab
@@ -20,5 +20,5 @@ simOut = maglev_run; % 自动生成 maglev_simple.slx 并仿真
 - 只保留一个限幅（电流），因此响应对 PID 非常敏感，当前默认值已能在 5 s 内平稳收敛，如需更快响应可逐步增加 `Kp/Ki` 或减小 `damp`。
 
 ## 4. 可选扩展
-- 如需验证扰动或噪声，可在模型中自行添加 `Step` 或 `Band-Limited White Noise`，再观察响应。
+- 如需验证扰动，可启用 `maglev_init.m` 中的 `dist.enable=1`，或直接运行 `maglev_run_disturbance`，脚本会分别展示无扰动与扰动响应曲线。
 - 如果想重新启用脚本化扫参，可在后续迭代中重新引入 `maglev_sweep.m`，但基础版已足够满足题目要求。
