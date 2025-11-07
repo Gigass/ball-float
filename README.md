@@ -154,6 +154,7 @@ matlab/Figure_2.png  # 无扰动位置响应
 | --- | --- | --- | --- |
 | 初版 | `Kp=25, Ki=400, Kd=0.2, c=0` | 上升快但持续振荡 | 降 PID、加入线性阻尼 |
 | 当前版 | `Kp=18, Ki=220, Kd=0.6, c=0.03` | 约 5 s 收敛，扰动后仍能回到 10 mm | 若需更快响应，可适度增大 `Kp/Ki` 或减小 `damp` |
+| 扰动演示 | `dist.enable=1, ref_step=2 mm, force=1 N, duration=0.2 s` | 2 s 时参考上跳 + 外力脉冲，位置短暂波动后快速恢复 | 可根据需要放大 `ref_step/force`，用于验证不同鲁棒性场景 |
 
 调参建议：  
 1. 先增大 `Kp/Ki` 以缩短时间，再根据振荡情况调小 `Kp`、加 `Kd` 或提高阻尼。  
@@ -165,14 +166,9 @@ matlab/Figure_2.png  # 无扰动位置响应
 
 ![Maglev Response](matlab/Figure_2.png)
 
-- 蓝线：位置响应，约 1 s 内进入 10 mm 附近，5 s 时完全贴合参考。
+- 蓝线：无扰动位置响应；
+- 橙线：扰动响应（2 s 时 2 mm 阶跃 + 1 N 脉冲），短暂波动后迅速回到参考；
 - 红虚线：参考位置（10 mm）。
-
-扰动对比图（`maglev_run_disturbance` 自动生成）示例：
-
-![Disturbance Response](matlab/Figure_disturbance.png)
-
-- 无扰动（蓝）与扰动（橙）对比：2 s 时施加 2 mm 阶跃 + 1 N 脉冲，橙色曲线短暂上跳后迅速回到参考。
 
 ---
 
