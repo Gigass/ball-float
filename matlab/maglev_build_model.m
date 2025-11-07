@@ -54,9 +54,11 @@ add_block('simulink/Math Operations/Divide',blk(modelName,'ForceRatio'), ...
 add_block('simulink/Math Operations/Gain',blk(modelName,'ForceGain'), ...
     'Gain','maglev.Kf/maglev.m','Position',[520 90 570 140]);
 add_block('simulink/Math Operations/Sum',blk(modelName,'AccelSum'), ...
-    'Inputs','+-','Position',[600 90 630 140]);
+    'Inputs','+--','Position',[600 90 630 140]);
 add_block('simulink/Sources/Constant',blk(modelName,'Gravity'), ...
     'Value','maglev.g','Position',[520 150 560 180]);
+add_block('simulink/Math Operations/Gain',blk(modelName,'DampGain'), ...
+    'Gain','maglev.damp/maglev.m','Position',[520 30 570 60]);
 
 % Integrators
 add_block('simulink/Continuous/Integrator',blk(modelName,'Velocity'), ...
@@ -85,6 +87,8 @@ add_line(modelName,'GapSq/1','ForceRatio/2');
 add_line(modelName,'ForceRatio/1','ForceGain/1');
 add_line(modelName,'ForceGain/1','AccelSum/1');
 add_line(modelName,'Gravity/1','AccelSum/2');
+add_line(modelName,'Velocity/1','DampGain/1');
+add_line(modelName,'DampGain/1','AccelSum/3');
 add_line(modelName,'AccelSum/1','Velocity/1');
 add_line(modelName,'Velocity/1','Position/1');
 add_line(modelName,'Position/1','Scope/1');

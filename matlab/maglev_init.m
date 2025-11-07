@@ -19,12 +19,13 @@ maglev.current.max = 5;   % A
 maglev.current.min = 0;   % A
 
 % PID 初值（可在 Simulink 中直接调节）
-maglev.pid.Kp = 25;
-maglev.pid.Ki = 400;
-maglev.pid.Kd = 0.2;
+maglev.pid.Kp = 18;
+maglev.pid.Ki = 220;
+maglev.pid.Kd = 0.6;
 
 % 平衡电流（供参考，可作为前馈）
 maglev.i_eq = sqrt(maglev.m * maglev.g * maglev.y_ref^2 / maglev.Kf);
+maglev.damp = 0.03;   % 线性阻尼系数 (N·s/m)
 
 assignin('base','maglev',maglev);
 end

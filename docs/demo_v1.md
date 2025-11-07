@@ -15,9 +15,9 @@ simOut = maglev_run; % 自动生成 maglev_simple.slx 并仿真
 脚本会弹出一张位置曲线，并在工作区生成 `y_log`。如需手动查看 Simulink 模型，可运行 `open_system('maglev_simple')`。
 
 ## 3. 调参
-- 修改 `maglev_init.m` 中的 `pid` 或其他参数，再次运行 `maglev_run` 即可。
+- 修改 `maglev_init.m` 中的 `pid`（默认 `Kp=18, Ki=220, Kd=0.6`）、阻尼 `damp` 或其他参数，再次运行 `maglev_run` 即可。
 - 若需要手动调 PID，可在 Simulink 模型的 PID 块里勾选“自动调参”进行实验。
-- 只保留一个限幅（电流），因此响应对 PID 非常敏感，建议从 `Kp=20, Ki=400, Kd=0.2` 左右开始。
+- 只保留一个限幅（电流），因此响应对 PID 非常敏感，当前默认值已能在 5 s 内平稳收敛，如需更快响应可逐步增加 `Kp/Ki` 或减小 `damp`。
 
 ## 4. 可选扩展
 - 如需验证扰动或噪声，可在模型中自行添加 `Step` 或 `Band-Limited White Noise`，再观察响应。
